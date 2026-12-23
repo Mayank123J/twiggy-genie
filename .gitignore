@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+data/*.db
+data/*.db-wal
+data/*.db-shm
+dataset/
+twiggy_genie_v1.zip
+evals/results.json
+*.log
+.DS_Store
