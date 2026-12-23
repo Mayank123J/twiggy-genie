@@ -8,6 +8,7 @@
     "dev:client": "vite --config src/client/vite.config.ts",
     "build:client": "vite build --config src/client/vite.config.ts",
     "build:server": "esbuild src/server/index.ts --bundle --platform=node --target=node22 --packages=external --outfile=dist/server/index.js",
+    "build:api": "esbuild src/server/api-entry.ts --bundle --platform=node --target=node22 --packages=external --outfile=api/index.js",
     "build": "npm run build:client && npm run build:server",
     "start": "node dist/server/index.js",
     "seed": "tsx src/server/db/seed.ts",
