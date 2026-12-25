@@ -10,6 +10,9 @@ export interface LlmToolCall {
   id: string;
   name: string;
   arguments: Record<string, unknown>;
+  /** Preserved verbatim for providers like Gemini 3.x that require thought_signature round-tripping. */
+  extra_content?: unknown;
+  thought_signature?: string;
 }
 
 export interface LlmMessage {
@@ -88,6 +91,8 @@ export async function callLlmWithTools(
             name: tc.name,
             arguments: JSON.stringify(tc.arguments),
           },
+          ...(tc.extra_content !== undefined ? { extra_content: tc.extra_content } : {}),
+          ...(tc.thought_signature !== undefined ? { thought_signature: tc.thought_signature } : {}),
         })),
       };
     }
@@ -131,6 +136,8 @@ export async function callLlmWithTools(
         tool_calls?: Array<{
           id?: string;
           function?: { name?: string; arguments?: string };
+          extra_content?: unknown;
+          thought_signature?: string;
         }>;
       };
     }>;
@@ -149,6 +156,8 @@ export async function callLlmWithTools(
       id: tc.id || `call_${Date.now()}_${idx}`,
       name: tc.function?.name ?? "",
       arguments: parsedArgs,
+      ...(tc.extra_content !== undefined ? { extra_content: tc.extra_content } : {}),
+      ...(tc.thought_signature !== undefined ? { thought_signature: tc.thought_signature } : {}),
     };
   });
 

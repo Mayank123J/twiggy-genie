@@ -2105,7 +2105,9 @@ async function callLlmWithTools(messages, tools) {
           function: {
             name: tc.name,
             arguments: JSON.stringify(tc.arguments)
-          }
+          },
+          ...tc.extra_content !== void 0 ? { extra_content: tc.extra_content } : {},
+          ...tc.thought_signature !== void 0 ? { thought_signature: tc.thought_signature } : {}
         }))
       };
     }
@@ -2150,7 +2152,9 @@ async function callLlmWithTools(messages, tools) {
     return {
       id: tc.id || `call_${Date.now()}_${idx}`,
       name: tc.function?.name ?? "",
-      arguments: parsedArgs
+      arguments: parsedArgs,
+      ...tc.extra_content !== void 0 ? { extra_content: tc.extra_content } : {},
+      ...tc.thought_signature !== void 0 ? { thought_signature: tc.thought_signature } : {}
     };
   });
   const promptTokens = data.usage?.prompt_tokens ?? 0;
